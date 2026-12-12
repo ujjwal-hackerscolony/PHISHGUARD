@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHISHGUARD | UT CYBERLABS</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #060b10;
+    color: #e6fff5;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px 16px;
+    text-align: center;
+    background: #0a151b;
+    border-bottom: 1px solid #00ff9c;
+}
+
+header h1 {
+    color: #00ff9c;
+    letter-spacing: 4px;
+    font-size: 29px;
+}
+
+header p {
+    color: #91aaa5;
+    font-size: 11px;
+    margin-top: 9px;
+    letter-spacing: 2px;
+}
+
+main {
+    width: 92%;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.hero {
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid #174a3b;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#0c211c,#091219);
+}
+
+.hero h2 {
+    color: #00ff9c;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #9bb8ad;
+    font-size: 14px;
+}
+
+.card {
+    background: #0c151c;
+    border: 1px solid #203d37;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #00ff9c;
+    margin-bottom: 18px;
+}
+
+.status {
+    color: #00ff9c;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #080d12;
+    border: 1px solid #285448;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #00ff9c;
+}
+
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    background: #00ff9c;
+    color: #06120e;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+#message {
+    margin-top: 18px;
+    color: #ffcc66;
+    overflow-wrap: anywhere;
+}
+
+#results {
+    display: none;
+    margin-top: 20px;
+}
+
+.result-row {
+    padding: 12px 0;
+    border-bottom: 1px solid #263b3c;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.result-row span {
+    color: #00ff9c;
+}
+
+.system-info p {
+    color: #9bb8ad;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #6c8585;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media(max-width:480px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
+
+/* PHISHGUARD assessment status panel */
+.assessment-banner {
+    padding: 14px 16px;
+    margin: 12px 0 18px;
+    border: 1px solid #527267;
+    border-left: 4px solid #00ff9c;
+    border-radius: 8px;
+    background: #10231d;
+    color: #e6fff5;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.assessment-banner strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #00ff9c;
+    letter-spacing: 0.5px;
+}
+
+.assessment-banner.incomplete {
+    background: #292313;
+    border-color: #80652b;
+    border-left-color: #ffbf47;
+}
+
+.assessment-banner.incomplete strong {
+    color: #ffbf47;
+}
+
+.assessment-banner.high {
+    background: #292313;
+    border-color: #80652b;
+    border-left-color: #ffbf47;
+}
+
+.assessment-banner.high strong {
+    color: #ffbf47;
+}
+
+.assessment-banner.critical {
+    background: #2b1719;
+    border-color: #85434a;
+    border-left-color: #ff626e;
+}
+
+.assessment-banner.critical strong {
+    color: #ff626e;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PHISHGUARD</h1>
+    <p>UT CYBERLABS | WEBSITE SECURITY INTELLIGENCE</p>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h2>Security Intelligence Dashboard</h2>
+        <p>Local security assessment laboratory</p>
+    </section>
+
+    <section class="card">
+        <h3>Website Security Scanner</h3>
+
+        <p class="status">● SYSTEM ONLINE</p>
+
+        <form id="scanForm">
+            <input
+                type="url"
+                id="urlInput"
+                placeholder="https://example.com"
+                required
+            >
+
+            <button type="submit" id="scanButton">
+                SCAN WEBSITE
+            </button>
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <div id="results" class="card">
+            <h3>SCAN RESULTS</h3>
+            <div id="resultContent"></div>
+        </div>
+    </section>
+
+    <section class="card system-info">
+        <h3>System Information</h3>
+        <p>Application: PHISHGUARD</p>
+        <p>Backend: Python Flask</p>
+        <p>Platform: Android Termux</p>
+        <p>Mode: Local Lab</p>
+        <p>Organization: UT CYBERLABS</p>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 UT CYBERLABS | PHISHGUARD
+</footer>
+
+<script>
+
+const form = document.getElementById("scanForm");
+const input = document.getElementById("urlInput");
+const button = document.getElementById("scanButton");
+const message = document.getElementById("message");
+const results = document.getElementById("results");
+const resultContent = document.getElementById("resultContent");
+
+function addRow(label, value) {
+    const row = document.createElement("div");
+    row.className = "result-row";
+
+    const heading = document.createElement("strong");
+    heading.textContent = label + ": ";
+
+    const output = document.createElement("span");
+    output.textContent = String(value ?? "Unavailable");
+
+    row.append(heading, output);
+    resultContent.appendChild(row);
+}
+
+function addSection(title) {
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    heading.style.marginTop = "22px";
+    resultContent.appendChild(heading);
+}
+
+/* DNS V2 RENDERING */
+
+function renderDnsSection(title, section) {
+    addSection(title);
+
+    if (!section) {
+        addRow("DNS Result", "Unavailable");
+        return;
+    }
+
+    addRow("Domain", section.domain || "Unknown");
+
+    const records = section.records || {};
+    const errors = section.errors || {};
+    const statuses = section.record_status || {};
+
+    const recordTypes = new Set([
+        ...Object.keys(records),
+        ...Object.keys(errors),
+        ...Object.keys(statuses)
+    ]);
+
+    if (recordTypes.size === 0) {
+        addRow("DNS Result", "No DNS data available");
+        return;
+    }
+
+    recordTypes.forEach((type) => {
+        const values = Array.isArray(records[type])
+            ? records[type]
+            : [];
+
+        const error = errors[type];
+
+        const status = statuses[type] || (
+            error
+                ? "ERROR"
+                : values.length
+                    ? "FOUND"
+                    : "NO_RECORDS"
+        );
+
+        addRow(type + " STATUS", status);
+
+        if (status === "FOUND") {
+            addRow(
+                type + " RECORDS",
+                values.join(" | ")
+            );
+        } else if (status === "NO_RECORDS") {
+            addRow(
+                type + " RECORDS",
+                "No records observed"
+            );
+        } else if (status === "ERROR") {
+            addRow(
+                type + " ERROR",
+                error || "DNS query failed"
+            );
+        } else {
+            addRow(
+                type + " DETAILS",
+                error || "Status unavailable"
+            );
+        }
+    });
+}
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    message.textContent = "Processing security assessment...";
+    results.style.display = "none";
+    button.disabled = true;
+    button.textContent = "PLEASE WAIT...";
+
+    try {
+        const response = await fetch("/api/scan", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                url: input.value.trim()
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Request failed");
+        }
+
+        resultContent.replaceChildren();
+
+        // General information
+        addSection("GENERAL INFORMATION");
+        addRow("Status", data.status);
+        addRow("Mode", data.mode);
+        addRow("Target", data.target);
+        addRow("URL", data.url);
+
+        // Security checks
+        addSection("SECURITY CHECKS");
+
+        Object.entries(data.checks || {}).forEach(([key, value]) => {
+            addRow(key, value);
+        });
+
+        // IP information
+        addSection("IP INTELLIGENCE");
+        addRow(
+            "Resolved IP addresses",
+            (data.ip_addresses || []).join(" | ") || "None"
+        );
+
+        // DNS information
+        addSection("DNS INTELLIGENCE");
+
+        const dnsData = data.dns || {};
+
+        if (dnsData.hostname_dns) {
+            renderDnsSection(
+                "HOSTNAME DNS",
+                dnsData.hostname_dns
+            );
+        } else {
+            // Legacy API response compatibility
+            renderDnsSection("HOSTNAME DNS", {
+                domain: data.target || "",
+                records: dnsData.records || {},
+                errors: dnsData.errors || {}
+            });
+        }
+
+        if (dnsData.registered_domain_dns) {
+            renderDnsSection(
+                "REGISTERED DOMAIN DNS",
+                dnsData.registered_domain_dns
+            );
+        } else {
+            addSection("REGISTERED DOMAIN DNS");
+            addRow(
+                "DNS Result",
+                "Registered-domain data unavailable"
+            );
+        }
+
+        // SSL certificate information
+        addSection("SSL CERTIFICATE INTELLIGENCE");
+
+        const ssl = data.ssl || {};
+
+        addRow("SSL Status", ssl.status);
+        addRow("Hostname", ssl.hostname);
+        addRow("Certificate Issuer", ssl.issuer);
+        addRow("Certificate Subject", ssl.subject);
+        addRow("Certificate Valid", ssl.certificate_valid);
+        addRow("Expiry Date", ssl.valid_until);
+        addRow("Days Remaining", ssl.days_remaining);
+        addRow("TLS Version", ssl.tls_version);
+        addRow("Cipher", ssl.cipher);
+
+        if (ssl.message) {
+            addRow("SSL Message", ssl.message);
+        }
+
+        if (ssl.validation_error) {
+            addRow(
+                "Certificate Validation Error",
+                ssl.validation_error
+            );
+        }
+
+        // HTTP security headers information
+        addSection("HTTP SECURITY HEADERS");
+
+        const headerData = data.http_headers || {};
+        const headers = headerData.headers || {};
+
+        addRow("Inspection Status", headerData.status);
+        addRow("HTTP Response", headerData.http_status);
+
+        Object.entries(headers).forEach(([name, value]) => {
+            addRow(name, value || "Not observed");
+        });
+
+        const missing = headerData.missing_headers || [];
+
+        addRow(
+            "Missing / Not Observed",
+            missing.length ? missing.join(" | ") : "None"
+        );
+
+        // PHISHGUARD OVERALL SECURITY ASSESSMENT
+        addSection("PHISHGUARD OVERALL SECURITY ASSESSMENT");
+
+        const overall = data.overall_risk || {};
+
+        // Assessment completion and security risk are separate statuses
+        const banner = document.createElement("div");
+        banner.className = "assessment-banner";
+
+        const status = String(overall.status || "").toLowerCase();
+        const risk = String(
+            overall.risk_level || "UNKNOWN"
+        ).toUpperCase();
+
+        let title = "ASSESSMENT INCOMPLETE";
+
+        let description =
+            "Some checks could not be fully assessed. Interpret the score with caution.";
+
+        if (status === "success" && risk === "CRITICAL") {
+            banner.classList.add("critical");
+            title = "CRITICAL SECURITY FINDINGS";
+            description =
+                "Assessment completed. Critical security findings require immediate review.";
+
+        } else if (status === "success" && risk === "HIGH") {
+            banner.classList.add("high");
+            title = "ASSESSMENT COMPLETED — HIGH RISK";
+            description =
+                "Assessment completed, but significant security weaknesses were identified.";
+
+        } else if (status === "success" && risk === "MEDIUM") {
+            banner.classList.add("high");
+            title = "ASSESSMENT COMPLETED — MEDIUM RISK";
+            description =
+                "Assessment completed. Some security improvements are recommended.";
+
+        } else if (status === "success" && risk === "LOW") {
+            title = "ASSESSMENT COMPLETED — LOW RISK";
+            description =
+                "Assessment completed. No high-risk findings were identified by the checks performed.";
+
+        } else if (risk === "INCOMPLETE" || risk === "UNKNOWN") {
+            banner.classList.add("incomplete");
+            title = "ASSESSMENT INCOMPLETE";
+            description =
+                "Some checks could not be fully assessed. Do not interpret the score as complete security verification.";
+
+        } else {
+            banner.classList.add("incomplete");
+        }
+
+        const bannerTitle = document.createElement("strong");
+        bannerTitle.textContent = title;
+
+        banner.append(
+            bannerTitle,
+            document.createTextNode(description)
+        );
+
+        resultContent.appendChild(banner);
+
+        addRow("Assessment Status", overall.status || "Unknown");
+        addRow("Assessment Model", overall.model || "Unknown");
+
+        if (
+            overall.security_score !== null &&
+            overall.security_score !== undefined
+        ) {
+            addRow(
+                "Overall Security Score",
+                overall.security_score + " / 100"
+            );
+        } else {
+            addRow("Overall Security Score", "UNKNOWN");
+        }
+
+        addRow("Overall Risk Level", overall.risk_level || "UNKNOWN");
+        addRow("Score-Based Risk", overall.score_risk_level || "UNKNOWN");
+
+        addRow(
+            "Highest Finding Severity",
+            overall.highest_finding_severity || "INFORMATIONAL"
+        );
+
+        addRow("Total Findings", overall.total_findings ?? 0);
+        addRow("Assessed Components", overall.assessed_components ?? 0);
+        addRow("Unknown Components", overall.unknown_components ?? 0);
+
+        const assessedCount = Number(overall.assessed_components || 0);
+        const totalComponents = Number(overall.total_components || 0);
+        const coverage = overall.assessment_coverage ?? null;
+
+        addRow(
+            "Assessment Coverage",
+            coverage === null
+                ? "UNKNOWN"
+                : coverage + "% (" +
+                    assessedCount + "/" +
+                    totalComponents + ")"
+        );
+
+        addRow(
+            "Score Interpretation",
+            "Based only on successfully assessed components."
+        );
+
+        addRow("DNS Scoring", overall.dns_scoring || "UNKNOWN");
+
+        addRow(
+            "DNS Score Explanation",
+            "DNS records are inspected and contribute to assessment coverage, but DNS findings are not included in the numerical security score."
+        );
+
+        addSection("COMPONENT SECURITY SCORES");
+
+        Object.entries(overall.components || {}).forEach(([name, item]) => {
+            addRow(
+                name.replaceAll("_", " ").toUpperCase() + " Status",
+                item.status || "UNKNOWN"
+            );
+
+            addRow(
+                name.replaceAll("_", " ").toUpperCase() + " Score",
+                item.score === null || item.score === undefined
+                    ? "UNKNOWN"
+                    : item.score + " / 100"
+            );
+        });
+
+        addSection("SECURITY FINDINGS AND RECOMMENDATIONS");
+
+        (overall.findings || []).forEach((item, index) => {
+            addRow(
+                "Finding " + (index + 1),
+                item.title || "Unnamed finding"
+            );
+
+            addRow("Severity", item.severity || "UNKNOWN");
+            addRow("Source", item.source || "Unknown");
+            addRow("Impact", item.impact || "Not available");
+
+            addRow(
+                "Recommendation",
+                item.recommendation ||
+                    "Manual review recommended."
+            );
+        });
+
+        if (!(overall.findings || []).length) {
+            addRow("Findings", "No findings reported.");
+        }
+
+        // HTTP HEADER COVERAGE ANALYSIS
+        addSection("HTTP HEADER COVERAGE ANALYSIS");
+
+        const headerRisk = data.header_risk || {};
+
+        if (headerRisk.status === "success") {
+            addRow("Security Score", headerRisk.score + " / 100");
+            addRow("Overall Risk Level", headerRisk.risk_level);
+            addRow("Total Headers", headerRisk.total_headers);
+            addRow("Present Headers", headerRisk.present);
+            addRow("Missing Headers", headerRisk.missing);
+            addRow("Not Applicable", headerRisk.not_applicable);
+
+            addSection("HEADER-WISE RISK DETAILS");
+
+            (headerRisk.results || []).forEach(item => {
+                addRow(
+                    item.header + " - Status",
+                    item.status
+                );
+
+                addRow(
+                    item.header + " - Risk",
+                    item.risk
+                );
+
+                if (item.impact) {
+                    addRow(
+                        item.header + " - Impact",
+                        item.impact
+                    );
+                }
+
+                if (item.recommendation) {
+                    addRow(
+                        item.header + " - Recommendation",
+                        item.recommendation
+                    );
+                }
+            });
+
+        } else {
+            addRow(
+                "Risk Analysis Status",
+                headerRisk.status || "Unavailable"
+            );
+
+            addRow(
+                "Risk Analysis Message",
+                headerRisk.message ||
+                    "Risk analysis could not be completed."
+            );
+        }
+
+        message.textContent = data.message;
+        results.style.display = "block";
+
+    } catch (error) {
+        message.textContent = "Error: " + error.message;
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "SCAN WEBSITE";
+    }
+});
+
+</script>
+
+</body>
+</html>

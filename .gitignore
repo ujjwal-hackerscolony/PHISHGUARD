@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+audit_backups/
+*.tar.gz
+.DS_Store
+
+# Local backup and recovery files
+*_backup.py
+*_backup_*.py
+*_before_*.py
+*.before_*
+*.pre_*
+*.save
+*.phase*_backup
+test_report_*.txt
+
+# All historical backup variants
+*_backup*
+*_before_*
+*_recovery*
