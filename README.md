@@ -2,8 +2,11 @@
 
 ### UT CYBERLABS | WEBSITE SECURITY INTELLIGENCE
 
-PHISHGUARD is a Python-based website security
-intelligence and assessment laboratory.
+PHISHGUARD is a Python-based website security intelligence and assessment laboratory designed to inspect publicly accessible websites and provide structured security assessment results.
+
+## Overview
+
+PHISHGUARD combines multiple website security inspection modules with a web-based dashboard to present security intelligence and assessment findings.
 
 ## Features
 
@@ -18,65 +21,155 @@ intelligence and assessment laboratory.
 
 ## Technology Stack
 
-- Python
-- Flask
-- Requests
-- dnspython
-- tldextract
-- urllib3
-- Rich
-- HTML, CSS, JavaScript
+| Technology | Purpose |
+|---|---|
+| Python | Core application |
+| Flask | Web framework |
+| Requests | HTTP operations |
+| dnspython | DNS inspection |
+| tldextract | Domain extraction |
+| urllib3 | HTTP utilities |
+| Rich | Terminal output |
+| HTML, CSS, JavaScript | Dashboard interface |
+| Pytest | Automated testing |
 
-## Installation
+## Project Structure
 
-### Requirements
+```text
+PHISHGUARD/
+├── app.py
+├── main.py
+├── requirements.txt
+├── README.md
+├── core/
+├── dashboard/
+│   └── api.py
+├── modules/
+│   ├── dns_inspector.py
+│   ├── http_headers.py
+│   ├── ip_intel.py
+│   ├── risk_engine.py
+│   ├── ssl_inspector.py
+│   └── url_scanner.py
+├── tests/
+└── web/
+    ├── templates/
+    └── static/
+```
+
+## Requirements
 
 - Python 3.10 or newer
 - pip
+- Git
 - Internet connection
 
-### Setup
+## Installation
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/ujjwal-hackerscolony/PHISHGUARD.git
+
+cd PHISHGUARD
+```
+
+### 2. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Start PHISHGUARD
+
+```bash
+python app.py
+```
+
+### 4. Open Dashboard
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+## Android Termux Installation
+
+PHISHGUARD can also be set up in an Android Termux environment.
+
+Install the required packages:
+
+```bash
+pkg update && pkg upgrade -y
+pkg install python git -y
+```
 
 Clone the repository:
 
-    git clone YOUR_REPOSITORY_URL
-    cd PHISHGUARD
+```bash
+git clone https://github.com/ujjwal-hackerscolony/PHISHGUARD.git
 
-Install dependencies:
+cd PHISHGUARD
+```
 
-    python -m pip install -r requirements.txt
+Install Python dependencies:
 
-## Run
+```bash
+python -m pip install -r requirements.txt
+```
 
-Start the dashboard:
+Start the application:
 
-    python app.py
+```bash
+python app.py
+```
 
-Open in your browser:
+Open the local dashboard:
 
-    http://127.0.0.1:5000
+```text
+http://127.0.0.1:5000
+```
+
+## Health Check
+
+PHISHGUARD provides a health endpoint:
+
+```text
+http://127.0.0.1:5000/health
+```
+
+It returns application status information.
 
 ## Testing
 
-Run automated tests:
+Run the automated test suite:
 
-    python -m pytest -q
+```bash
+python -m pytest -q
+```
 
-Compile check:
+Run Python compilation checks:
 
-    python -m compileall -q app.py main.py core dashboard modules tests
+```bash
+python -m compileall -q app.py main.py core dashboard modules tests
+```
 
 ## Security Scope
 
-PHISHGUARD is intended for defensive website
-security assessment.
+PHISHGUARD is intended for defensive website security assessment.
 
-Only scan public websites that you own or
-have explicit permission to assess.
+- Assess only websites you own or have explicit permission to test.
+- The application is designed to inspect publicly accessible targets.
+- Assessment results should be treated as security indicators, not absolute conclusions.
 
-## Project
+## Limitations
 
-Developed under:
+- Security assessments depend on target availability and network conditions.
+- Some DNS, SSL/TLS and HTTP inspection results may be incomplete.
+- A successful assessment does not guarantee that a website is completely secure.
+
+## Organization
 
 **UT CYBERLABS**
 
@@ -86,7 +179,8 @@ Category: Website Security Intelligence
 
 ## Disclaimer
 
-PHISHGUARD is an assessment tool, not a guarantee
-that a website is completely secure.
+PHISHGUARD is an educational and defensive website security assessment project.
 
-Security findings should be independently verified.
+It is not a guarantee of complete website security. All findings should be independently verified.
+
+Use this software responsibly and only within authorized security testing boundaries.
